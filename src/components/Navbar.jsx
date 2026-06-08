@@ -69,7 +69,7 @@ const Navbar = () => {
     >
       SignOut
     </Button></div>): (<Link
-      href="/signin"
+      href="/login"
       className="text-sm text-indigo-400 hover:text-indigo-300 transition"
     >
       Sign In
@@ -141,19 +141,23 @@ const Navbar = () => {
 
                 <div className="w-full h-[1px] bg-white/10 my-1" />
 
-                <Link
-                  href="/signin"
-                  className="text-indigo-400 hover:text-indigo-300 transition"
-                >
-                  Sign In
-                </Link>
+              {
+      user ? (<div>
+       
+        <Button
+      variant="danger-soft"
+     onClick = {handleSignOut}
+    >
+      SignOut
+    </Button></div>): (<Link
+      href="/login"
+      className="text-sm text-indigo-400 hover:text-indigo-300 transition"
+    >
+      Sign In
+    </Link>)
+    }
 
-                <Button
-                  radius="full"
-                  className="bg-white text-black font-medium mt-2"
-                >
-                  Get Started
-                </Button>
+               
               </div>
             </div>
           </motion.div>

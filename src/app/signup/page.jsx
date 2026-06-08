@@ -2,21 +2,25 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@heroui/react";
+import { Button, Label, Radio, RadioGroup } from "@heroui/react";
 import { User, Mail, Lock, Upload } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function SignupPage() {
+  const router = useRouter();
   const onSubmit = async (e) => {
   e.preventDefault();
 
   const formData = new FormData(e.currentTarget);
-
+  console.log("Current role state:", role);
   const user = {
     name: formData.get("name"),
     email: formData.get("email"),
     password: formData.get("password"),
      image: formData.get("image"),
+    
   };
 
  
@@ -26,15 +30,18 @@ export default function SignupPage() {
     email: user.email,
     password: user.password,
     image: user.image || undefined,
+    role
   });
 
   if (error) {
     alert(error);
   } else {
     alert("Account created successfully!");
+    router.push("/")
   }
 };
 
+const [role, setRole] = useState("seeker")
   return (
     <div className="relative min-h-screen overflow-hidden">
       <div className="absolute left-1/2 top-20 h-[400px] w-[700px] -translate-x-1/2 rounded-full bg-[#302B84]/30 blur-[120px]" />
@@ -125,6 +132,30 @@ export default function SignupPage() {
     />
   </div>
 </div>
+{/* Role selection */}
+<div className="flex flex-col gap-4">
+      <Label className="mb-2 block text-sm text-gray-400">Role</Label>
+      <RadioGroup defaultValue="seeker" name="role" orientation="horizontal" onChange={value => setRole(value)}>
+        <Radio value="seeker">
+          <Radio.Control>
+            <Radio.Indicator />
+          </Radio.Control>
+          <Radio.Content>
+            <Label>Job Seeker</Label>
+           
+          </Radio.Content>
+        </Radio>
+        <Radio value="recruiter">
+          <Radio.Control>
+            <Radio.Indicator />
+          </Radio.Control>
+          <Radio.Content>
+            <Label>Recruiter</Label>
+           
+          </Radio.Content>
+        </Radio>
+      </RadioGroup>
+    </div>
 
               {/* Submit */}
               <Button
