@@ -1,9 +1,14 @@
-import { Bell, Briefcase, Envelope, Gear, House, LayoutSideContentLeft, Magnifier, Person} from "@gravity-ui/icons";
+import { getUserSession } from "@/lib/core/session";
+import { Bell, Bookmark, Briefcase, CreditCard, Envelope, FileText, Gear, House, LayoutSideContentLeft, Magnifier, Person, PersonFill} from "@gravity-ui/icons";
 import {Button, Drawer} from "@heroui/react";
+import { Building, User2 } from "lucide-react";
 import Link from "next/link";
 
-export function DashboardSidebar() {
-  const navItems = [
+export async function DashboardSidebar() {
+
+  const user = await getUserSession()
+
+  const recruiterNavLinks = [
     {icon: House, href:"/dashboard/recruiter", label: "Home"},
     {icon: Magnifier, href:"/dashboard/recruiter/jobs", label: "Jobs"},
     {icon: Bell, href:"/dashboard/recruiter/jobs/new", label: "Create A Job"},
@@ -12,6 +17,30 @@ export function DashboardSidebar() {
     {icon: Person, href:"/dashboard/recruiter/profile", label: "Profile"},
     {icon: Gear, href:"/dashboard/recruiter/settings", label: "Settings"},
   ];
+
+  const seekerNavLinks = [
+  { icon: House, href: "/dashboard/seeker", label: "Dashboard" },
+  { icon: Magnifier, href: "/dashboard/seeker/jobs", label: "Jobs" },
+  { icon: Bookmark, href: "/dashboard/seeker/saved-jobs", label: "Saved Jobs" },
+  { icon: FileText, href: "/dashboard/seeker/applications", label: "Applications" },
+  { icon: CreditCard, href: "/dashboard/seeker/billing", label: "Billing" },
+  { icon: Gear, href: "/dashboard/seeker/settings", label: "Settings" },
+];
+ const adminNavLinks = [
+  { icon: House, href: "/dashboard/admin", label: "Dashboard" },
+  { icon: User2, href: "/dashboard/admin/users", label: "Users" },
+  { icon: Building, href: "/dashboard/admin/companies", label: "Companies" },
+  { icon: Briefcase, href: "/dashboard/admin/jobs", label: "Jobs" },
+  { icon: CreditCard, href: "/dashboard/admin/payments", label: "Payments" },
+  { icon: Gear, href: "/dashboard/admin/settings", label: "Settings" },
+];
+
+const navLinksMap = {
+  seeker: seekerNavLinks,
+  recruiter: recruiterNavLinks,
+  admin: adminNavLinks
+}
+  const navItems = navLinksMap[user?.role || "seeker"]
 
   const navContent =  <nav className="flex flex-col gap-1">
                 {navItems.map((item) => (

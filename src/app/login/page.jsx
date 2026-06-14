@@ -5,10 +5,13 @@ import Link from "next/link";
 import { Button } from "@heroui/react";
 import { Mail, Lock } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { toast } from "react-toastify";
 
 export default function LoginPage() {
     const route = useRouter()
+    const searchParams = useSearchParams()
+    const redirectTo = searchParams.get("redirect") || ""
   const onSubmit = async (e) => {
     e.preventDefault();
 
@@ -25,11 +28,11 @@ export default function LoginPage() {
     });
 
     if (error) {
-      alert(error);
+      toast.error(error);
     } else {
-      alert("Login successful!");
+      toast.success("Login successful!");
       console.log(data);
-      route.push("/")
+      route.push(redirectTo || "/")
     }
   };
 
@@ -109,7 +112,7 @@ export default function LoginPage() {
             {/* Footer */}
             <p className="mt-6 text-center text-sm text-gray-400">
               Don’t have an account?{" "}
-              <Link href="/signup" className="text-[#7B74FF] hover:underline">
+              <Link href={`signup?redirect=${redirectTo}`} className="text-[#7B74FF] hover:underline">
                 Create Account
               </Link>
             </p>

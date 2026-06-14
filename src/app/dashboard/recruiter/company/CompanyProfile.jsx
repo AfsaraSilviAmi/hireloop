@@ -17,6 +17,7 @@ import {
 import { ArrowUpFromLine, Globe } from "@gravity-ui/icons";
 import Image from "next/image";
 import { createCompany } from "@/lib/actions/companies";
+import { toast } from "react-toastify";
 
 export default function CompanyProfile({recruiter, recruiterCompany}) {
    console.log("Recruiter:", recruiter);
@@ -111,7 +112,7 @@ const [isUploading, setIsUploading] = useState(false);
   ...data,
   logoUrl,
   recruiterId: recruiter.id,
-  status: "pending",
+  status: company && company.status ? company.status : "Pending",
 };
 
 try {
@@ -120,8 +121,10 @@ try {
   console.log(res);
 
   if (res.insertedId || res.success) {
-    setCompany(companyData);
+    const savedCompany = {...company, _id: res.insertedId}
+    setCompany(savedCompany);
     setShowForm(false);
+    toast.success("Company has been created")
 
   }
 } catch (error) {

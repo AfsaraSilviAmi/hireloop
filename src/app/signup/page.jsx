@@ -6,10 +6,13 @@ import { Button, Label, Radio, RadioGroup } from "@heroui/react";
 import { User, Mail, Lock, Upload } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { toast } from "react-toastify";
 
 export default function SignupPage() {
   const router = useRouter();
+  const searchParams = useSearchParams()
+  const redirectTo = searchParams.get("redirect") || ""
   const onSubmit = async (e) => {
   e.preventDefault();
 
@@ -23,21 +26,22 @@ export default function SignupPage() {
     
   };
 
- 
+ const plan = role === "seeker" ? "seeker_free" : "recruiter_free"
 
   const { data, error } = await authClient.signUp.email({
     name: user.name,
     email: user.email,
     password: user.password,
     image: user.image || undefined,
-    role
+    role,
+    plan
   });
 
   if (error) {
-    alert(error);
+    toast.error(error);
   } else {
-    alert("Account created successfully!");
-    router.push("/")
+    toast.success("Account created successfully!");
+    router.push(redirectTo)
   }
 };
 
@@ -168,7 +172,7 @@ const [role, setRole] = useState("seeker")
 
             <p className="mt-6 text-center text-sm text-gray-400">
               Already have an account?{" "}
-              <Link href="/login" className="text-[#7B74FF] hover:underline">
+              <Link href={`/login?redirect=${redirectTo}`} className="text-[#7B74FF] hover:underline">
                 Sign In
               </Link>
             </p>
